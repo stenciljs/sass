@@ -72,14 +72,14 @@ export function sass(opts: d.PluginOptions = {}): WithRequired<d.Plugin, 'transf
      * @param fileName the name of the Sass file to compile
      * @param context a runtime context supplied by Stencil, providing access to the current configuration, an
      * in-memory FS, etc.
-     * @returns the results of the Sass file compilation
+     * @returns a promise resolving to the compilation results, or null if the input is skipped
      */
     transform(sourceText: string, fileName: string, context: d.PluginCtx): Promise<d.PluginTransformResults> {
       if (!usePlugin(fileName)) {
-        return null;
+        return Promise.resolve(null);
       }
       if (typeof sourceText !== 'string') {
-        return null;
+        return Promise.resolve(null);
       }
       const renderOpts = getRenderOptions(opts, sourceText, fileName, context);
       const results: d.PluginTransformResults = {

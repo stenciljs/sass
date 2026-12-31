@@ -30,6 +30,17 @@ describe('test build', () => {
     };
   })
 
+  it.each([
+    { reason: 'a non-Sass file', sourceText: 'body {}', fileName: 'style.css' },
+    { reason: 'non-string input', sourceText: 42, fileName: 'style.scss' },
+  ])('resolves to null for $reason', ({ sourceText, fileName }) => {
+    const result = sass().transform(sourceText as string, fileName, context) as Promise<unknown>;
+
+    return result.then((value) => {
+      expect(value).toBeNull();
+    });
+  });
+
   it('transform scss', async () => {
     const filePath = path.join(__dirname, 'fixtures', 'scss', 'test-a.scss');
     const sourceText = fs.readFileSync(filePath, 'utf8');
